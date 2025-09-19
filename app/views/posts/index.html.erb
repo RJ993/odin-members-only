@@ -1,0 +1,27 @@
+<h1>Members Only!</h1>
+
+<%= render "header" %>
+
+<% if user_signed_in? %>
+<ul>
+  <% @posts.each do |post| %>
+    <p> <%= post.user.username%> </p>
+    <li>
+      <%= post.body %>
+    </li>
+  <% end %>
+</ul>
+
+<% else %>
+
+<ul>
+  <% @posts.each do |post| %>
+    <p> Valued Member </p>
+    <li>
+      <%= post.body %>
+    </li>
+  <% end %>
+</ul>
+
+<% end %>
+
